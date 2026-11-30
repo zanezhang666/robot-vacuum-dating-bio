@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusty — Robot Vacuum Dating Profile</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe3ec 0%, #fff6f0 55%, #e8f4ff 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  }
+  .phone {
+    width: 420px; background: #fff; border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(60, 20, 40, .25);
+    overflow: hidden;
+  }
+  .photo {
+    height: 300px; background: linear-gradient(150deg, #3a3f4a, #171a21);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .photo svg { width: 250px; height: 250px; }
+  .badge {
+    position: absolute; left: 16px; bottom: 14px;
+    background: #ff4458; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; letter-spacing: .04em;
+  }
+  .body { padding: 22px 24px 26px; }
+  .name { font-size: 30px; font-weight: 800; color: #222; }
+  .name span { font-weight: 400; color: #666; }
+  .meta { font-size: 15px; color: #888; margin-top: 4px; }
+  .meta b { color: #555; }
+  .bio {
+    margin-top: 16px; font-size: 21px; line-height: 1.45; color: #2b2b2b;
+    border-left: 4px solid #ff4458; padding-left: 14px;
+  }
+  .bio em { font-style: normal; color: #ff4458; font-weight: 700; }
+  .tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px; color: #555; background: #f2f2f5;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .actions {
+    display: flex; justify-content: center; gap: 26px; margin-top: 24px;
+  }
+  .btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.15); background: #fff;
+  }
+  .btn.nope svg { width: 26px; height: 26px; stroke: #ff4458; }
+  .btn.like { width: 76px; height: 76px; background: #ff4458; }
+  .btn.like svg { width: 34px; height: 34px; fill: #fff; }
+  .caption {
+    text-align: center; font-size: 13px; color: #999; margin-top: 16px;
+  }
+  /* match view */
+  .match { text-align: center; padding: 40px 28px 34px; }
+  .match h1 {
+    font-size: 44px; font-weight: 800; color: #ff4458; line-height: 1.1;
+  }
+  .match p { margin-top: 14px; font-size: 19px; line-height: 1.5; color: #444; }
+  .match .avatars { display: flex; justify-content: center; gap: 18px; margin: 26px 0 6px; }
+  .avatar {
+    width: 110px; height: 110px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 800; color: #fff;
+  }
+  .avatar.you { background: linear-gradient(150deg, #ff7a59, #ff4458); }
+  .avatar.dusty { background: linear-gradient(150deg, #3a3f4a, #171a21); }
+  /* stats view */
+  .stats { padding: 26px 24px 28px; }
+  .stats h2 { font-size: 24px; color: #222; margin-bottom: 6px; }
+  .stats .sub { font-size: 15px; color: #888; margin-bottom: 18px; }
+  .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 13px 2px; border-bottom: 1px solid #eee; font-size: 17px; color: #444;
+  }
+  .row b { font-size: 22px; color: #222; }
+  .row .good { color: #1a9e54; }
+  .view { display: none; }
+  .view.active { display: block; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <!-- PROFILE -->
+  <section class="view active" id="view-profile">
+    <div class="photo">
+      <svg viewBox="0 0 200 200" aria-label="Dusty the robot vacuum">
+        <ellipse cx="100" cy="168" rx="62" ry="10" fill="#000" opacity="0.35"/>
+        <circle cx="100" cy="105" r="72" fill="#2e323c"/>
+        <circle cx="100" cy="105" r="72" fill="none" stroke="#4a4f5c" stroke-width="3"/>
+        <circle cx="100" cy="105" r="58" fill="#3a3f4a"/>
+        <circle cx="100" cy="58" r="16" fill="#22252d"/>
+        <circle cx="100" cy="58" r="9" fill="#ff4458"/>
+        <circle cx="100" cy="58" r="3.5" fill="#fff"/>
+        <circle cx="76" cy="98" r="7" fill="#cfe8ff"/>
+        <circle cx="124" cy="98" r="7" fill="#cfe8ff"/>
+        <circle cx="76" cy="98" r="3" fill="#22252d"/>
+        <circle cx="124" cy="98" r="3" fill="#22252d"/>
+        <path d="M 84 124 Q 100 134 116 124" stroke="#cfe8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="52" y="150" width="96" height="10" rx="5" fill="#22252d"/>
+        <rect x="60" y="152" width="80" height="3" rx="1.5" fill="#4a4f5c"/>
+      </svg>
+      <span class="badge">NEW IN YOUR AREA</span>
+    </div>
+    <div class="body">
+      <div class="name">Dusty, <span>3</span></div>
+      <div class="meta">Robot vacuum &middot; <b>0.4 miles away</b> &middot; charges nightly</div>
+      <p class="bio">I bump into walls, eat your cables, and get stuck under the sofa &mdash; but I always come home to my dock. <em>Swipe right, and I&rsquo;ll clean up your mess.</em></p>
+      <div class="tags">
+        <span class="tag">Crumbs</span><span class="tag">Dust bunnies</span>
+        <span class="tag">Low battery</span><span class="tag">Dock life</span>
+        <span class="tag">Sofa survivor</span>
+      </div>
+      <div class="actions">
+        <div class="btn nope"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></div>
+        <div class="btn like"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.6h4c.9-1.5 2.3-2.6 4.3-2.6 3.4 0 5.1 3.6 3.5 6.8C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,1)"/></svg></div>
+      </div>
+      <p class="caption">Dusty is looking for someone who doesn&rsquo;t mind a few bumps.</p>
+    </div>
+  </section>
+
+  <!-- MATCH -->
+  <section class="view" id="view-match">
+    <div class="match">
+      <h1>It&rsquo;s a Match!</h1>
+      <div class="avatars">
+        <div class="avatar you">You</div>
+        <div class="avatar dusty">D</div>
+      </div>
+      <p>You and <b>Dusty</b> liked each other.<br>
+      He&rsquo;s already on his way &mdash; via the hallway, the skirting board, and the leg of your sofa.</p>
+      <p style="margin-top:18px;font-size:15px;color:#888">First message idea: &ldquo;So&hellip; do you always eat the cables on the first date?&rdquo;</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="view" id="view-stats">
+    <div class="stats">
+      <h2>About Dusty</h2>
+      <p class="sub">Verified vacuum &middot; 3 years old &middot; 1,204 cleans</p>
+      <div class="row"><span>Walls bumped into</span><b>847</b></div>
+      <div class="row"><span>Cables eaten</span><b>3</b></div>
+      <div class="row"><span>Times stuck under the sofa</span><b>12</b></div>
+      <div class="row"><span>Dust bunnies adopted</span><b>312</b></div>
+      <div class="row"><span>Always comes home to the dock</span><b class="good">Yes</b></div>
+      <div class="row"><span>Battery at end of date</span><b>12%</b></div>
+      <div class="row"><span>Looking for</span><b>Someone tidy-ish</b></div>
+    </div>
+  </section>
+</div>
+<script>
+  // Views switch by hash: #/ = profile, #/match, #/stats.
+  function show() {
+    var h = (location.hash || "#/").replace(/^#\//, "");
+    document.querySelectorAll(".view").forEach(function (el) { el.classList.remove("active"); });
+    var id = "view-" + (h === "" ? "profile" : h);
+    var el = document.getElementById(id) || document.getElementById("view-profile");
+    el.classList.add("active");
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
