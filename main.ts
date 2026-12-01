@@ -23,14 +23,18 @@ function validateBio(text: string): void {
   }
 }
 
+function writeEntry(outDir: string, text: string): void {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), text + "\n", "utf8");
+  console.log(`wrote entry.txt (${text.length} chars)`);
+}
+
 function main(): void {
   const outDir =
     process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
   const text = BIO.trim();
   validateBio(text);
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), text + "\n", "utf8");
-  console.log(`wrote entry.txt (${text.length} chars)`);
+  writeEntry(outDir, text);
 }
 
 main();
