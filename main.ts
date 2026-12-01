@@ -14,16 +14,20 @@ const BIO =
   "I bump into walls, eat your cables, and get stuck under the sofa \u2014 " +
   "but I always come home to my dock. Swipe right, and I'll clean up your mess.";
 
-function main(): void {
-  const outDir =
-    process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
-  const text = BIO.trim();
+function validateBio(text: string): void {
   if (text.length < 1 || text.length > 160) {
     throw new Error(`bio must be 1-160 characters, got ${text.length}`);
   }
   if (!/\S/.test(text)) {
     throw new Error("bio must not be only white space");
   }
+}
+
+function main(): void {
+  const outDir =
+    process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
+  const text = BIO.trim();
+  validateBio(text);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), text + "\n", "utf8");
   console.log(`wrote entry.txt (${text.length} chars)`);
